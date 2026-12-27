@@ -11,7 +11,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const EXCUSE =
-  "You bought me for $4 at a train station, ignored my bent rib for two years, then held me into a sideways gust like a satellite dish and called it betrayal when I folded over your good shoes.";
+  "I survived a hundred drizzles on a $4 frame and a rib you bent in 2024, so when you finally took me broadside into a real storm, folding over your good shoes was not betrayal, it was retirement.";
 
 const MAX_CHARS = 200;
 
@@ -21,6 +21,8 @@ function assertOneSentence(text: string): void {
     throw new Error(`excuse is ${text.length} chars, limit is ${MAX_CHARS}`);
   }
   if (/[\r\n]/.test(text)) throw new Error("excuse must be a single line");
+  if (text !== text.trim()) throw new Error("excuse must not have edge spaces");
+  if (/\s{2,}/.test(text)) throw new Error("excuse must use single spaces");
   const terminators = text.match(/[.!?]+(?=\s|$)/g) ?? [];
   if (terminators.length !== 1 || !text.endsWith(".")) {
     throw new Error("excuse must be exactly one sentence ending in a period");
